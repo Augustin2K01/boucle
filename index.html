@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Boucle</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Boucle"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F6F1" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#15211E" media="(prefers-color-scheme:dark)">
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="app.css"></head>
+<body data-sport="gravel" data-vue="plan">
+<div id="map" aria-label="Carte"></div>
+
+<header id="haut">
+  <button id="depart"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span><small>Départ</small><b id="departNom">Recherche de ta position…</b></span></button>
+</header>
+<div id="outils">
+  <button id="bFond" aria-label="Fond de carte"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 8.5 12 14l9.5-5.5zM3 13l9 5.2L21 13M3 17.2l9 5.2 9-5.2"/></svg></button>
+  <button id="b3d" aria-label="Relief en 3D" aria-pressed="false"><b>3D</b></button>
+  <button id="bPos" aria-label="Me localiser"><svg viewBox="0 0 24 24"><path d="M20.5 3.5 3 10.8l7.4 2.8 2.8 7.4z"/></svg></button>
+</div>
+
+<main id="feuille">
+  <button id="poignee" aria-label="Réduire ou agrandir le panneau"><i></i></button>
+
+  <section id="vPlan">
+    <nav id="sports" role="radiogroup" aria-label="Sport"></nav>
+    <div class="ligne entre">
+      <div class="seg" id="modes" role="radiogroup" aria-label="Type de trace"><button data-v="boucle" role="radio">Boucle</button><button data-v="point" role="radio">Vers un point</button></div>
+      <button class="lien" id="bMes">Mes traces</button>
+    </div>
+    <div id="pBoucle">
+      <div class="dist"><output id="km">40</output><span>km</span><em id="duree"></em></div>
+      <input type="range" id="kmR" aria-label="Distance en kilomètres">
+      <div class="deux">
+        <div class="rosebox"><div id="rose" role="slider" tabindex="0" aria-label="Direction de la boucle" aria-valuemin="0" aria-valuemax="315"><svg viewBox="-60 -60 120 120"></svg></div></div>
+        <div class="relief"><h2>Relief</h2><div class="seg col" id="reliefs" role="radiogroup" aria-label="Relief"><button data-v="-1" role="radio">Le plus plat</button><button data-v="0" role="radio">Peu importe</button><button data-v="1" role="radio">Du dénivelé</button></div></div>
+      </div>
+    </div>
+    <div id="pPoint" hidden><p id="arriveeTxt"></p><button class="sec" id="bArrivee">Chercher une adresse</button></div>
+    <button class="go" id="bGo">Créer mes traces</button>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="ligne entre"><button class="lien ret" id="bRet"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Modifier</span></button><button class="lien" id="bAutres">D'autres idées</button></div>
+    <div id="cartes"></div>
+    <div id="profil"><div id="pInfo"></div><svg id="pSvg" preserveAspectRatio="none"></svg></div>
+    <div class="actions">
+      <button class="ic" id="bFav" aria-label="Garder dans Mes traces" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.6L6 21z"/></svg></button>
+      <button class="ic" id="bInv" aria-label="Inverser le sens"><svg viewBox="0 0 24 24"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H16a4.5 4.5 0 0 1 0 9M17 13l3.5 3.5L17 20M20.5 16.5H8a4.5 4.5 0 0 1-3.6-1.8"/></svg></button>
+      <button class="go" id="bGpx">Exporter le GPX</button>
+    </div>
+  </section>
+</main>
+
+<div id="voile" hidden></div>
+<div id="menu" role="dialog" aria-modal="true" hidden></div>
+<div id="chercher" hidden><div class="barre"><button id="cRet" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><input id="cQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ville, rue, col, lac…"></div><div id="cListe"></div></div>
+<div id="toast" role="status"></div>
+<script src="maplibre-gl.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>

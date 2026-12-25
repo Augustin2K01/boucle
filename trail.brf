@@ -1,0 +1,48 @@
+# Boucle - trail : sentiers d'abord, puis chemins ; goudron evite au maximum ; pas de terrain alpin
+---context:global
+assign processUnusedTags true
+assign validForFoot true
+assign turnInstructionMode 0
+assign pass1coefficient 3
+---context:way
+assign downhillcost 0
+assign downhillcutoff 1.5
+assign uphillcost 0
+assign uphillcutoff 1.5
+assign turncost 0
+assign initialcost switch route=ferry 20000 0
+assign initialclassifier switch route=ferry 2 1
+assign noaccess switch foot= access=no|private foot=no|private|use_sidepath
+assign hikingroute or route_hiking_iwn=yes or route_hiking_nwn=yes or route_hiking_rwn=yes or route_hiking_lwn=yes or route_foot_rwn=yes route_foot_lwn=yes
+assign unpaved
+  switch surface=unpaved|gravel|fine_gravel|compacted|pebblestone|ground|dirt|earth|grass|sand|mud|clay|rock|stone|laterite 1
+  switch not surface= 0
+  switch highway=track not tracktype=grade1
+  highway=path|bridleway
+assign costfactor
+  switch highway=motorway|motorway_link 10000
+  switch motorroad=yes 10000
+  switch highway= switch route=ferry 2 10000
+  switch noaccess 10000
+  switch sac_scale=alpine_hiking|demanding_alpine_hiking|difficult_alpine_hiking 10000
+  multiply switch surface=mud 1.6 1
+  switch unpaved
+    add switch hikingroute 0 0.12
+    switch highway=path|footway|bridleway|steps 1
+    switch highway=track 1.2
+    switch highway=primary|primary_link|secondary|secondary_link 8
+    1.4
+  switch highway=steps 1.6
+  switch highway=track 3.5
+  switch highway=path|bridleway 3
+  switch highway=footway|pedestrian switch surface= 2.8 3.5
+  switch highway=cycleway 4
+  switch highway=residential|living_street|service|unclassified|road 4.5
+  switch highway=tertiary|tertiary_link 7
+  switch highway=secondary|secondary_link 12
+  switch highway=primary|primary_link 18
+  switch highway=trunk|trunk_link 60
+  10000
+---context:node
+assign noaccess switch foot= access=no|private foot=no|private
+assign initialcost switch noaccess 1000000 0

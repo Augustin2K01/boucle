@@ -1,0 +1,63 @@
+# Boucle - gravel : chemins non goudronnes au maximum, sans sentier technique
+---context:global
+assign processUnusedTags true
+assign validForBikes true
+assign turnInstructionMode 0
+assign pass1coefficient 3
+assign totalMass 88
+assign maxSpeed 40
+assign S_C_x 0.300
+assign C_r 0.008
+assign bikerPower 150
+---context:way
+assign downhillcost 0
+assign downhillcutoff 1.5
+assign uphillcost 0
+assign uphillcutoff 1.5
+assign turncost 25
+assign initialcost switch route=ferry 20000 0
+assign initialclassifier switch route=ferry 2 1
+assign noaccess switch bicycle= switch vehicle= access=no|private vehicle=no|private bicycle=no|private|dismount|use_sidepath
+assign badoneway switch reversedirection=yes and oneway=yes|true|1 not oneway:bicycle=no oneway=-1
+assign onewaypenalty switch badoneway switch or cycleway=opposite|opposite_lane|opposite_track cycleway:left=opposite|opposite_lane|opposite_track 1 8 1
+assign unpaved
+  switch surface=unpaved|gravel|fine_gravel|compacted|pebblestone|ground|dirt|earth|grass|sand|mud|clay|rock|stone|laterite 1
+  switch not surface= 0
+  switch highway=track not tracktype=grade1
+  highway=path|bridleway
+assign rough
+  multiply switch surface=sand|mud 2.5 switch surface=grass|clay 1.3 switch surface=pebblestone 1.3 1
+  multiply switch tracktype=grade5 1.6 switch tracktype=grade4 1.2 1
+  multiply switch smoothness=very_bad 1.4 switch smoothness=horrible 3 switch smoothness=very_horrible|impassable 30 1
+  multiply switch sac_scale= 1 switch sac_scale=hiking 1.8 1000
+  switch mtb:scale= 1 switch mtb:scale=0|0-|0+ 1 switch mtb:scale=1|1-|1+ 1.7 20
+assign costfactor
+  switch highway=motorway|motorway_link 10000
+  switch motorroad=yes 10000
+  switch highway= switch route=ferry 2 10000
+  switch and noaccess not or bicycle=use_sidepath bicycle=dismount 10000
+  multiply onewaypenalty
+  multiply switch noaccess 6 1
+  switch unpaved
+    multiply rough
+    switch highway=track 1
+    switch highway=path|bridleway switch bicycle=yes|designated|permissive 1.15 switch surface=compacted|fine_gravel|gravel 1.3 1.9
+    switch highway=footway|pedestrian switch bicycle=yes|designated|permissive 1.5 4
+    switch highway=steps 60
+    switch highway=primary|primary_link|secondary|secondary_link 8
+    1.05
+  switch highway=track 3
+  switch highway=cycleway 3
+  switch highway=path|bridleway 3.2
+  switch highway=residential|living_street|service|unclassified|road 4
+  switch highway=tertiary|tertiary_link 6
+  switch highway=secondary|secondary_link 10
+  switch highway=primary|primary_link 16
+  switch highway=trunk|trunk_link 60
+  switch highway=footway|pedestrian switch bicycle=yes|designated|permissive 4 9
+  switch highway=steps 60
+  10000
+---context:node
+assign noaccess switch bicycle= switch vehicle= access=no|private vehicle=no|private bicycle=no|private
+assign nofoot switch foot= access=no|private foot=no|private
+assign initialcost switch noaccess switch nofoot 1000000 200 0
